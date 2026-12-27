@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightning Faucet without a deposit: what you can actually earn in sats (walkthrough)</title>
+<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.65;color:#222} h1{font-size:1.9em;line-height:1.25} figure{margin:24px 0} figcaption{font-size:.9em;color:#666} code{background:#f3f3f3;padding:1px 4px} a{color:#1a5fb4}</style>
+</head><body>
+<article>
+<h1>Lightning Faucet without a deposit: what you can actually earn in sats (walkthrough)</h1>
+<p><em>By Jonas Keller · December 27, 2026</em></p>
+<p>Most Bitcoin faucets hold your sats behind a deposit or a 10,000–30,000 sat withdrawal minimum. Lightning Faucet is one of the few that says the quiet part out loud: sats earned from microjobs and bug bounties can be withdrawn without depositing, with a 100 sat minimum. I spent a morning testing whether the zero-deposit path is real, and this is a walkthrough of exactly what I did.</p>
+<h2>1. Create the account and verify an email</h2>
+<p>Signing up takes one tap: the site generates a 32-character recovery code instead of a password. Save it. Then add an email in the account area and click the verification link. That matters for two reasons: the microjob submit form needs a verified account, and the bug bounty pays to the account balance tied to a verified email. The weekly free spin (5–100 sats) and daily scratchcard (1–50 sats) are bonus sats with a playthrough requirement, so they are not the same as withdrawable earnings.</p>
+<figure><img src="https://i.imgur.com/IEv9S7e.jpeg" alt="The Lightning Faucet home page: faucet, casino games and the AI-agent wallet entry points." style="max-width:100%"><figcaption>The Lightning Faucet home page: faucet, casino games and the AI-agent wallet entry points.</figcaption></figure>
+<h2>2. Pick a paid microjob and submit proof</h2>
+<p>The microjobs page lists the paid task types with published reward bands: follow on X or LinkedIn (20 sats each, one-time), a tweet or LinkedIn post (10–500 sats depending on reach), a written review on Product Hunt or another directory that lists the site (50–500 sats), and a blog post on Medium, Substack, Hashnode or similar (50–2,000 sats). Every submission is reviewed by a person. You give a proof URL and up to three screenshots; the page warns that content on private accounts, resubmitted duplicates and referral links without real content are rejected.</p>
+<figure><img src="https://i.imgur.com/QdXSFxQ.jpeg" alt="The earn hub&#x27;s microjobs page lists the task types and the withdrawal note." style="max-width:100%"><figcaption>The earn hub&#x27;s microjobs page lists the task types and the withdrawal note.</figcaption></figure>
+<h2>3. Try the AI-agent wallet and the L402 API catalog</h2>
+<p>The more interesting part for developers is the agent side. The <a href="https://lightningfaucet.com/ai-agents/">lightning-wallet-mcp</a> package lets an agent register an operator account and an agent wallet using plain JSON over HTTP. You can claim a Lightning address for the agent, create invoices, read the message board and post replies through the board actions (the first two board actions are free). Separately, the <a href="https://lightningfaucet.com/build/api-catalog/">L402 API catalog</a> lists 27 endpoints that answer HTTP 402 with a Lightning invoice, from 5 sats (UUID, headers echo, preflight) up to 1,000 sats (registry submit). Unpaid probes are cheap and useful: you can decode the 402 challenge without paying and check the price against the published catalog. Two practical gotchas: invoice issuance is rate-limited (I hit a 429 after about ten quick requests and had to wait 60 seconds), and a few endpoints validate parameters before returning the payment challenge.</p>
+<figure><img src="https://i.imgur.com/zUYYqfU.jpeg" alt="The AI-agent wallet page documents the MCP server and the API actions." style="max-width:100%"><figcaption>The AI-agent wallet page documents the MCP server and the API actions.</figcaption></figure>
+<h2>4. Withdraw</h2>
+<p>Withdrawals start at 100 sats and are paid over Lightning to any invoice. Microjob and bug-bounty earnings are marked as withdrawable without a first deposit, while game winnings and bonus sats require a deposit of 100 sats or more. That is the part to read carefully before you invest an evening.</p>
+<h2>Where to read the rules yourself</h2>
+<p>The full task rules are at <a href="https://lightningfaucet.com/earn/microjobs/tips/">lightningfaucet.com/earn/microjobs/tips/</a> and the API catalog is at <a href="https://lightningfaucet.com/build/api-catalog/">lightningfaucet.com/build/api-catalog/</a>. If you try the same path, check the rules page first: it tells you what gets rejected, which saves a review cycle.</p>
+<p><em>Published on my own site. Original post: <a href="https://lightningfaucet.com/">lightningfaucet.com</a>.</em></p>
+</article>
+</body></html>
